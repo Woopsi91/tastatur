@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tastatur</title>
+</head>
+<style>
+ body {
+    font-family: Arial, sans-serif;
+    padding: 10px;
+    margin: 150px;
+    
+ }
+.box{
+    width: 100p;
+    font-size: 30px;
+    background-color: aqua;    
+}
+.buttons{
+    width: 50px;
+    background-color: aqua;
+    font-size: 20px;
+
+}
+.reset {
+    background-color: aqua;;
+    color: rgb(0, 0, 0);
+    font-weight: bold;
+    margin: auto;
+  }
+
+
+</style>
+
+<body>
+
+<input type="text" id="display" class="box" placeholder="Trykk på en knapp..." readonly>
+<br>
+    <button class="buttons" onclick="update(this)">B</button>
+    <button class="buttons" onclick="update(this)">E</button>
+    <button class="buttons" onclick="update(this)">J</button>
+    <button class="buttons" onclick="update(this)">V</button>
+    <button class="buttons" onclick="update(this)">O</button>
+    <button class="buttons" onclick="update(this)">P</button>
+    <button class="buttons" onclick="update(this)">M</button>
+    <button class="reset" onclick="resetUpdate()">RESET</button>  
+
+<script>
+
+let letter = '';
+
+
+function update(element){
+    document.getElementById('display').value = letter
+    letter += element.textContent
+}
+function resetUpdate(){
+    letter = '';
+    document.getElementById('display').value = '';
+}
+
+</script>
+
+
+</body>
+</html>
